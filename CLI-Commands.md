@@ -12,7 +12,7 @@ New Console Interface (CLI) Commands are introduced for conveniences.
 
 ## `npm cleandist`
 
-This will execute `deploy/cleandist.js` to **clean the distribution folder (/dist)**. By default, directory `.git` and file `CNAME` will preserved so that publishing sites into `GitHub Pages` will be easier. 
+This will execute `deploy/cleandist.js` to **clean the distribution folder (/dist)**. By default, directory `.git` and file `CNAME` will preserved so that for publishing sites into `GitHub Pages`, CNAME and git configurations can be saved.
 
 You may configure the directories and files that would be preserved by modifying these arrays in `dist/cleandist.js`:
 
