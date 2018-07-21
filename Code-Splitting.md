@@ -110,6 +110,81 @@ Entrypoint a = a.js
 
 进行了有效的代码分割后，前端被分割成56个chunk，其中仅有2个chunk大于1 MB，首屏加载的网络访问仅812 KB，即用户只需要下载812 KB的内容就可以看到网站的首页。
 
+## AsyncComponent组件
+
+本套件提供了一套方便进行异步获取数据的组件：AsyncComponent。通过它，可以实现代码分割，参考第二个使用示例。
+
+src/app/routing/AsyncComponent.tsx
+
+```typescript
+interface AsyncComponentProps<T> {
+  render: (props: T) => Promise<ReactNode>; // 接受一个参数，返回Promise<ReactNode>。
+  props?: T; // 传入render方法的参数
+  componentWhenLoading?: ReactNode; // Promise处于Pending状态时，显示的组件
+  componentProducerWhenLoadingFailed?: (e) => ReactNode; // 当Promise被Rejected后，获得显示组件的回调。参数为reject的参数。
+  onRenderSuccess?(): void; // 当Promise被成功resolve时的回调
+}
+```
+
+### 使用示例
+
+异步获取数据并显示
+
+```typescript
+import React from 'react';
+import { Inject } from "react.di";
+import { WorkerService } from "../../../api/WorkerService";
+import { AsyncComponent } from "../../../router/AsyncComponent";
+
+interface Props {
+  username: string;
+}
+
+export class WorkerDashboardPage extends React.Component<Props, {}> {
+  
+  @Inject workerService: WorkerService;
+  
+  workerInfo = async () => {
+    const info = await this.workerService.getWorkerInfo(this.props.username);
+    return <div>{info}</div>
+  };
+
+  render() {
+    return <AsyncComponent render={this.workerInfo}/>
+  }
+}
+
+```
+
+异步加载组件并显示
+
+```
+import { observer } from "mobx-react";
+import React from "react";
+import { AsyncComponent } from "../../../router/AsyncComponent";
+
+interface NavbarModalsProps {
+}
+
+@observer
+export class NavbarModals extends React.Component<NavbarModalsProps, any> {
+
+  loadLoginModal = async () => {
+    const Modal = (await import("../../Modals/LoginModal/index")).LoginModal;
+    return <Modal/>;
+  };
+
+  render() {
+    return <div><AsyncComponent render={this.loadLoginModal}/>
+    </div>;
+  }
+}
+```
+
+### 基于URL的代码分割
+
+在这个组件基础上，本套件还提供了AsyncRoute组件等，用来方便实现**基于URL的代码分割**。具体请参考[Routing](https://github.com/viccrubs/FrontendStarterKit/wiki/Routing)
+
 ## 扩展阅读
 
 webpack对Code Splitting的介绍
