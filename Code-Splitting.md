@@ -108,7 +108,7 @@ Entrypoint a = a.js
 
 对于[Tag x00](http://tagx00.ml)项目，前端总大小为11.8 MB，若不采用代码分割，则用户需要下载11.8 MB的内容才能访问网站。
 
-进行了有效的代码分割后，前端被分割成56个chunk，其中仅有2个chunk大于1 MB，首屏加载的网络访问仅812 KB，即用户只需要下载812 KB的内容就可以看到网站的首页。
+进行了有效的代码分割后，前端被分割成56个chunk，其中仅有2个chunk大于1 MB，首屏加载的网络访问仅812 KB，即用户只需要下载812 KB的内容就可以看到网站的首页。各个chunk也会在用户访问的时候才加载。
 
 ## AsyncComponent组件
 
@@ -158,7 +158,7 @@ export class WorkerDashboardPage extends React.Component<Props, {}> {
 
 异步加载组件并显示
 
-```
+```typescript
 import { observer } from "mobx-react";
 import React from "react";
 import { AsyncComponent } from "../../../router/AsyncComponent";
@@ -183,7 +183,9 @@ export class NavbarModals extends React.Component<NavbarModalsProps, any> {
 
 ### 基于URL的代码分割
 
-在这个组件基础上，本套件还提供了AsyncRoute组件等，用来方便实现**基于URL的代码分割**。具体请参考[Routing](https://github.com/viccrubs/FrontendStarterKit/wiki/Routing)
+在这个组件基础上，本套件还提供了AsyncRoute组件等，用来方便实现**基于URL的代码分割**。
+
+具体请查看[Routing](https://github.com/viccrubs/FrontendStarterKit/wiki/Routing)。
 
 ## 扩展阅读
 
