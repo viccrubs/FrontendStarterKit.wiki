@@ -45,7 +45,7 @@ src/assets/i18n/index.json
     "id": "zh-CN", //语言ID
     "name": "简体中文", // 语言名字
     "acceptedNavigatorLanguages": ["zh-CN"], // 使用此语言的navigator.language
-    "definitionFileName": "cn", // 和语言
+    "definitionFileName": "cn", // 语言定义文件名
     "fallback": true // 是否是fallback语言。当程序当前语言缺失某个ID时，将会使用fallback语言对应的字符串。语言定义文件的类型也是基于默认语言。默认语言是cn。
   },
   {
