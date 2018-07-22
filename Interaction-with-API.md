@@ -20,7 +20,7 @@
 
 每一个Service都应该注入HttpService，并通过这个对象发起HTTP请求，不要自己独立发起HTTP请求。HttpService基于fetch API，提供发起请求等接口，并提供一些共用的API相关类型定义，例如有关返回值的`NetworkResponse`等。HttpService的具体文档请参考本文最后一部分。通过HttpService访问HTTP请求，有助于代码的统一和用户鉴权的管理。其定义请看`src/api/HttpService.ts`。
 
-更多关于DI的信息，请查看[IoC and Dependency Injection](https://github.com/viccrubs/FrontendStarterKit/wiki/IoC-and-Dependency-Injection)。
+更多关于DI的信息，请查看[DIP, IoC and DI](https://github.com/viccrubs/FrontendStarterKit/wiki/DIP,-IoC-and-DI)。
 
 例如，在示例代码中，我们提供了有关用户管理的API Service示例类。由于登录、注册和登出都和用户管理有关，所以这个类中，提供用户登录、注册和登出的接口，并给出了示例实现。
 
@@ -342,7 +342,7 @@ export function createNetworkResponse<T>(statusCode: number, response: T, error?
 
 ## sendFile方法
 
-对发送文件的一个简单封装。需要重写。
+对发送文件的一个简单封装。
 
 
 
