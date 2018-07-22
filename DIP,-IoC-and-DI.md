@@ -164,7 +164,7 @@ react.di利用了TypeScript强类型的特性，避免了MobX**名称耦合**的
 在这个套件中，api、国际化、路由、全局Store模块都通过DI的形式注入项目。`src/providers/index.ts`统一所有的providers为一个providers数组，并提供useMock字段进行mock控制。各个模块providers的目录和功能见下表
 
 | 模块 | Providers目录 | 功能 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | API | `src/api/apiProviders.ts` | 统一所有的API Service。通过useMock参数控制是否提供Mock。 |
 | 国际化 | `src/internalization/i18nProviders.ts` | 提供LocaleStore和现有语言配置。一般不需要修改。|
 | 路由 | `src/routing/routingProviders.ts` | 提供RouterStore。一般不需要修改。 |
