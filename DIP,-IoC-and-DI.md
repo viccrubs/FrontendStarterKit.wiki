@@ -21,7 +21,7 @@
 
 ## Dependency Injection，依赖注入
 
-依赖注入是控制反转的简化和进一步解耦，使依赖管理更加灵活。
+依赖注入是控制反转的简化和进一步解耦，使依赖管理更加灵活，也符合**组合代替继承原则（Favor Composition over Inheritance）**。
 
 在经典的工厂模式中，虽然仍然是工厂创建对象，但是依赖者需要自己从工厂拿对象（例如`AFactory.create()`），稍显麻烦。而DI则是让工厂在实例化自己的时候，就把自己的依赖注入（Inject）进入自己对象，不需要手动调用工厂或者容器的方法。
 
@@ -94,7 +94,7 @@ const userStore = new UserStore();
 
 @inject("userStore")
 @observer
-class Children extends React.Component<{ userStore: UserStore },{}> {
+class Children extends React.Component<{ userStore?: UserStore },{}> {
   render() {
     const { userStore } = this.props;
     //...
@@ -126,7 +126,7 @@ const userStore = new UserStore();
 
 @inject(STORE_USER)
 @observer
-class Children extends React.Component<{ [STORE_USER]: UserStore },{}> {
+class Children extends React.Component<{ [STORE_USER]?: UserStore },{}> {
   render() {
     // const { userStore } = this.props; 名字不定，不能这么使用解构语法。
     const userStore = this.props[STORE_USER]; // 太麻烦
@@ -214,7 +214,6 @@ export class LocaleMessage extends React.Component<LocaleMessageProps, State> {
 
   render() {
     try {
-
       return this.localeStore.get(this.props.id, this.props.replacements);
     } catch (e) {
       console.error(e);
