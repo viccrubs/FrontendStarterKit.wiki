@@ -12,7 +12,7 @@ RESTful API前后端交互和传统网页前后端交互接口最大的不同，
 
 JWT的具体定义这里就不多讲，简单的说，JWT鉴权分为以下几个步骤：
 
-1. 用户登录时，后端生成一个**无法伪造的token**并发送给前端，token中包含后端用来唯一标识登录成功的用户的信息（例如用户名）。
+1. 用户登录时，后端生成一个**无法伪造的token（使用后端独有的私钥加密过）**并发送给前端，token中包含后端用来唯一标识登录成功的用户的信息（例如用户名）。
 2. 之后，每当前端对一个需要用户信息的API发起请求时，需在header中增加一项`Authorization: Bearer {token}`。后端可以通过此header项里的token信息，解密出持有token的用户（用户名），这样就完成了用户身份鉴权；不携带此header信息，后端将无法知道用户信息（因为每次请求是独立无关的）。
 
 这样做有什么好处呢？
@@ -32,7 +32,7 @@ JWT的具体定义这里就不多讲，简单的说，JWT鉴权分为以下几�
 
 ## 保存用户状态
 
-我们使用一个专门的Store保存用户状态：UserStore。这个UserStore是可注入的，所以可以在其他Store或者组件中注入UserStore以访问用户信息。
+我们使用一个专门的Store保存用户状态：UserStore。这个UserStore是可注入的，所以可以在其他Store或者组件中注入UserStore以访问用户信息。[(DIP, IoC and DI)](https://github.com/viccrubs/FrontendStarterKit/wiki/DIP,-IoC-and-DI)
 
 src/app/stores/UserStore.ts
 
@@ -102,7 +102,7 @@ export class UserStore {
 
 ## 在每次发起请求时带上token信息
 
-在UserStore语句中出现了给httpService赋值的操作。HttpService中保存了当前登录用户的token信息，并且将会在每一次调用fetch时，将token加入header。在用户登录和退出时，UserStore除了清空自己保存的用户，还需要写入/清楚HttpService中的token信息。
+在UserStore语句中出现了给httpService赋值的操作。HttpService中保存了当前登录用户的token信息，并且将会在每一次调用fetch时，将token加入header。在用户登录和退出时，UserStore除了清空自己保存的用户，还需要写入/清除HttpService中的token信息。
 
 src/app/api/HttpService.tsx
 
