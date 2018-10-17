@@ -6,9 +6,10 @@ New Console Interface (CLI) Commands are introduced for conveniences.
 | --- | --- |
 | `npm run test` | Run [unit tests](https://github.com/viccrubs/FrontendStarterKit/wiki/Unit-tests). |
 | `npm start` | Start webpack-dev-server at http://localhost:3000. HMR (Hot Module Replacement) is enabled so that you may see the changes live while editing source code. |
-| `npm cleandist` | See below. |
-| `npm build` | Clean dist then build project with production mode. Built files will be put in `dist` directory. |
-| `npm serveProd` | Execute `deploy/serveProd.js` to serve built files using `express`. You may build project before executing this command. |
+| `npm run cleandist` | See below. |
+| `npm run build` | Clean dist then build project with production mode. Built files will be put in `dist` directory. |
+| `npm run serveProd` | Execute `deploy/serveProd.js` to serve built files using `express`. You may build project before executing this command. |
+| `npm run lint` | Run TSLint to find code format errors and try to fix them. | 
 
 ## `npm cleandist`
 
